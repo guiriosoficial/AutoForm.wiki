@@ -1,13 +1,14 @@
-## Select
+# Select
 
-## Add/Create
+# Add/Create
 
-## Delete
+# Delete
 Maby, shortcut
 
-## Edit Name
+# Edit Name
 Cant be duplicated
 Shortcuts
 
-## Import/Export
+# Import/Export
 Will import and export custom methods together
+Import Strategy - Jump to configurations
