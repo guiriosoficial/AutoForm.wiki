@@ -23,6 +23,9 @@ Tip: Presets and custom methods are independent. Custom methods are global and c
 
 ## Documentation Summary
 [Presets](https://github.com/guiriosoficial/AutoForm/wiki/Home/Presets) — Create, manage, import, and export reusable form configurations.
+
 [Fields & Forms](https://github.com/guiriosoficial/AutoForm/wiki/Home/Fields-&-Forms) — Configure fields, selectors, generators, and method options.
+
 [Custom Methods](https://github.com/guiriosoficial/AutoForm/wiki/Home/Custom-Methods) — Create and manage your own reusable data-generation methods.
+
 [Settings](https://github.com/guiriosoficial/AutoForm/wiki/Home/Settings) — Configure the application, import behavior, locale, theme, and method catalogs.
