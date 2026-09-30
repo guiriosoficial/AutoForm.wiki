@@ -62,7 +62,10 @@ For example, a custom method can use a Faker generator and then transform its re
 () => faker.person.firstName().toUpperCase()
 ```
 This makes custom methods useful for building more specialized generators from existing ones.
-> See the generator documentation for the available methods and APIs.
+> See the generator documentation for the available methods and APIs
+> - [Faker](https://fakerjs.dev/)
+> - [Box4Dev](https://box4.dev/)
+
 
 ## Method Options
 The same Options rules described in [Fields & Forms](https://github.com/guiriosoficial/AutoForm/wiki/Fields-&-Forms#options) apply to custom methods.
