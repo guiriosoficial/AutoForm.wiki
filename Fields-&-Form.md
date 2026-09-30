@@ -147,6 +147,9 @@ you can use:
 ]
 ```
 
+## Sorting dields
+
+> **Tip**: You can reorder fields by clicking and dragging the handle to the desired position.
 
 ## Deleting a field
 A field can be removed from the preset at any time.
