@@ -5,6 +5,8 @@ A preset contains a collection of fields, where each field specifies a selector,
 Presets can be selected directly from the preset selector in the AutoForm interface.
 Selecting a preset loads its configured fields and makes it available to fill the current page.
 
+> **Tip**: Expand the preset selector and use the dropdown in the top-right corner to select a sorting option for your presets, either alphabetically or by creation date.
+
 # Adding a preset
 To create new presets, just clit at `+ New` in presets card.
 It will create a new empty preset
