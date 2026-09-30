@@ -20,7 +20,7 @@ You can edit by selecting you custom method at any field
 2 Go to method tab
 3. Edit you method
 
-> **Tip:** By edint a method, evry fields that uses this method will be affected
+> **Tip:** By edit a method, every fields that uses this method will be affected
 
 # Editing custom method name
 To edit a name of a custom method you need to
@@ -66,6 +66,63 @@ This makes custom methods useful for building more specialized generators from e
 > - [Faker](https://fakerjs.dev/)
 > - [Box4Dev](https://box4.dev/)
 
+## Returning Files
+
+Custom Methods can return a `File` object. This allows you to generate files dynamically using JavaScript, such as CSV files, spreadsheets, PDFs, images, or any other file format that can be created in the browser.
+
+The following example uses Faker to generate a small collection of users to generate the data into an CSV spreadsheet.
+
+```js
+() => {
+  const users = faker.helpers.multiple(
+    () => ({
+      name: faker.person.fullName(),
+      email: faker.internet.email(),
+      phone: faker.phone.number(),
+    }),
+    { count: 10 },
+  );
+
+  const headers = Object.keys(users[0]);
+
+  const rows = users.map((user) =>
+    headers.map((header) => JSON.stringify(user[header])).join(","),
+  );
+
+  const csv = [headers.join(","), ...rows].join("\n");
+
+  return new File(
+    [csv],
+    "users.csv",
+    { type: "text/csv;charset=utf-8" },
+  );
+}
+```
+
+The method first uses `faker.helpers.multiple()` to generate 10 user objects. These objects are then converted into CSV format using standard JavaScript APIs and returned as a `File`.
+
+The same approach can be used to generate other file types. The Custom Method is responsible for creating and returning the file; AutoForm does not need to know how the file was generated or what its contents represent.
+
+See the [[Faker documentation](https://fakerjs.dev/api/helpers)](https://fakerjs.dev/api/helpers) for more information about `faker.helpers.multiple()`.
+
+### Fetching external data
+
+Custom Methods can use the native `fetch()` API to retrieve data from external services. This allows you to use APIs as data sources when generating values.
+
+For example, the following method fetches a random user from an external API and returns their name:
+
+```js
+async () => {
+  const response = await fetch("https://randomuser.me/api/");
+  const data = await response.json();
+
+  return data.results[0].name.first;
+}
+```
+
+The method can use the response in any way needed before returning a value. It can also make authenticated requests, send data using different HTTP methods, or consume APIs that return JSON, text, or other supported response formats.
+
+Because Custom Methods run in the sandbox, network requests are performed independently from the page where AutoForm is being used. The target API must still allow the request according to its own access and CORS policies.
 
 ## Method Options
 The same Options rules described in [Fields & Forms](https://github.com/guiriosoficial/AutoForm/wiki/Fields-&-Forms#options) apply to custom methods.
